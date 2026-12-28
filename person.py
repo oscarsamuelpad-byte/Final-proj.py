@@ -3,9 +3,9 @@ from gameState import state
 
 class person:
     def __init__(self, health=3, items=None, usecan = 1, extra = 0): #Every entity (you included) presets
-        self.health = health
+        self.health = health # by default 3 to start the game
         self.items = [] if items is None else items # so that you and bucky can have different items
-        self.usecan = usecan
+        self.usecan = usecan # usecan, persons ability to use is 1 by default
         self.extra = extra #for the card things
 
     def shoot(self, selected): #The ability to shoot
@@ -14,7 +14,7 @@ class person:
             selected.health -= 1
             
         elif shot == "empty": # not really needed but for simplicitys sake
-            if selected == self:
+            if selected == self: # cool but important feature, shoot self and empty will reward with extra turn
                 self.extra = 1
 
         if self.extra: #checks if the card to have another turn is owned

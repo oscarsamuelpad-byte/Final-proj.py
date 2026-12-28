@@ -5,7 +5,7 @@ class gun:
         self.barrel = [] if barrel is None else barrel
 
     def reload(self):
-        for i in range(3):
-            self.barrel.append(random.choice(["loaded", "empty"]))
+        for i in range(3): # reloads till full
+            self.barrel.append(random.choice(["loaded", "empty"])) # randomly chooses whether loaded or empty bullets are added
 
 shared_gun = gun() #anticrash
