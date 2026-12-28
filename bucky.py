@@ -4,8 +4,8 @@ from gameState import state
 import random
 
 class bucky(person):
-    def __init__(self, health=3, items=None, usecan = 1, card = 0, known = 0):
-        super().__init__(health, items, usecan, card)
+    def __init__(self, health=3, items=None, usecan = 1, extra = 0, known = 0):
+        super().__init__(health, items, usecan, extra)
         self.known = known
 
 
@@ -15,7 +15,7 @@ class bucky(person):
                 self.health = min(self.health + 1, 3)
             
             elif used == "card":
-                self.card = 1
+                self.extra = 1
 
             elif used == "glasses":
                 if shared_gun.barrel[-1] == "loaded":

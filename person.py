@@ -2,11 +2,11 @@ from gun import shared_gun
 from gameState import state
 
 class person:
-    def __init__(self, health=3, items=None, usecan = 1, card = 0): #Every entity (you included) presets
+    def __init__(self, health=3, items=None, usecan = 1, extra = 0): #Every entity (you included) presets
         self.health = health
         self.items = [] if items is None else items # so that you and bucky can have different items
         self.usecan = usecan
-        self.card = card #for the card things
+        self.extra = extra #for the card things
 
     def shoot(self, selected): #The ability to shoot
         shot = shared_gun.barrel.pop() #Record the bullet shot for identification
@@ -14,10 +14,11 @@ class person:
             selected.health -= 1
             
         elif shot == "empty": # not really needed but for simplicitys sake
-            pass
+            if selected == self:
+                self.extra = 1
 
-        if self.card: #checks if the card to have another turn is owned
-            self.card = 0
+        if self.extra: #checks if the card to have another turn is owned
+            self.extra = 0
         else:
             state.turn = 1 - state.turn #NEXT TURN! (also dont confuse, it basically goes 0101010)
 
@@ -29,7 +30,7 @@ class person:
                 self.health = min(self.health + 1, 3) #can heal, but if you have 3 -> your loss
             
             elif used == "card": #gives you epic card status (basically you have another turn, look up for details)
-                self.card = 1
+                self.extra = 1
 
             elif used == "glasses": #Basically just for users specifically (might move this to players only actually)
                 if shared_gun.barrel[-1] == "loaded":
