@@ -1,3 +1,4 @@
+from gun import gun
 
 class person:
     def __init__(self, health=3, items=None, turn=1, usecan = 1, card = 0):
@@ -8,10 +9,11 @@ class person:
         self.card = card
 
     def shoot(self, selected, gun):
-        if gun == "loaded":
+        shot = gun.barrel.pop()
+        if shot == "loaded":
             selected.health -= 1
             
-        elif gun == "empty":
+        elif shot == "empty":
             pass
 
         if self.card:
@@ -28,7 +30,7 @@ class person:
                 self.card = 1
 
             elif used == "glasses":
-                if gun == "loaded":
+                if gun.barrel[-1] == "loaded":
                     print("loaded")
                 else:
                     print("empty")
