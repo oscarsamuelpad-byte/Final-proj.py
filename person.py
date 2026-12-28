@@ -1,5 +1,5 @@
 
-class you:
+class person:
     def __init__(self, health=3, items=None, turn=1, usecan = 1, card = 0):
         self.health = health
         self.items = [] if items is None else items
@@ -7,13 +7,10 @@ class you:
         self.usecan = usecan
         self.card = card
 
-    def shoot(self, selected, gun, target):
+    def shoot(self, selected, gun):
         if gun == "loaded":
-            if selected == "you":
-                self.health -= 1
-                
-            elif selected == "bucky":
-                target.health -= 1     
+            selected.health -= 1
+            
         elif gun == "empty":
             pass
 
