@@ -23,6 +23,7 @@ class person:
             state.turn = 1 - state.turn #NEXT TURN! (also dont confuse, it basically goes 0101010)
 
         self.usecan = 1 #gives you the ability to use again
+        state.roundCheck()
 
     def use(self, used):#The ability to use (giving life to items)
         if self.usecan == 1 and used in self.items:

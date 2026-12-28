@@ -26,7 +26,7 @@ class bucky(person):
             self.items.remove(used)  
             self.usecan = 0
     
-    def action(self, you): #automation of bucky's actions (non-player)
+    def action(self, player): #automation of bucky's actions (non-player)
         usable = [item for item in self.items if item != "bandage" or self.health < 3]
 
         if usable:
@@ -36,9 +36,9 @@ class bucky(person):
                 self.use(random.choice(usable))
 
         if self.known:
-            selected = you
+            selected = player
         else:
-            selected = random.choice([self, you])
+            selected = random.choice([self, player])
 
         self.shoot(selected)
         self.known = 0

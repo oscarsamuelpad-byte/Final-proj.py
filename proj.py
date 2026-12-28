@@ -11,7 +11,7 @@ while run:
             run = False
 
     screen.fill("darkolivegreen")
-    pygame.draw.circle(screen, (166, 201, 165),  pygame.mouse.get_pos(), 100)
+    pygame.draw.rect(screen, "green", (490, 640, 300, 80))
     pygame.display.flip()
 
 pygame.quit()
