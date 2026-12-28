@@ -22,13 +22,19 @@ class you:
         else:
             self.turn = 0
 
-    def use(self, used):
+    def use(self, gun, used):
         if self.usecan == 1 and used in self.items:
             if used == "bandage":
                 self.health = min(self.health + 1, 3)
             
             elif used == "card":
                 self.card = 1
+
+            elif used == "glasses":
+                if gun == "loaded":
+                    print("loaded")
+                else:
+                    print("empty")
 
             self.items.remove(used)  
             self.usecan = 0
