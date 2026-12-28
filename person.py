@@ -2,43 +2,43 @@ from gun import shared_gun
 from gameState import state
 
 class person:
-    def __init__(self, health=3, items=None, usecan = 1, card = 0):
+    def __init__(self, health=3, items=None, usecan = 1, card = 0): #Every entity (you included) presets
         self.health = health
-        self.items = [] if items is None else items
+        self.items = [] if items is None else items # so that you and bucky can have different items
         self.usecan = usecan
-        self.card = card
+        self.card = card #for the card things
 
-    def shoot(self, selected):
-        shot = shared_gun.barrel.pop()
-        if shot == "loaded":
+    def shoot(self, selected): #The ability to shoot
+        shot = shared_gun.barrel.pop() #Record the bullet shot for identification
+        if shot == "loaded": #this is where identification is used
             selected.health -= 1
             
-        elif shot == "empty":
+        elif shot == "empty": # not really needed but for simplicitys sake
             pass
 
-        if self.card:
+        if self.card: #checks if the card to have another turn is owned
             self.card = 0
         else:
-            state.turn = 1 - state.turn
+            state.turn = 1 - state.turn #NEXT TURN! (also dont confuse, it basically goes 0101010)
 
-        self.usecan = 1
+        self.usecan = 1 #gives you the ability to use again
 
-    def use(self, used):
+    def use(self, used):#The ability to use (giving life to items)
         if self.usecan == 1 and used in self.items:
             if used == "bandage":
-                self.health = min(self.health + 1, 3)
+                self.health = min(self.health + 1, 3) #can heal, but if you have 3 -> your loss
             
-            elif used == "card":
+            elif used == "card": #gives you epic card status (basically you have another turn, look up for details)
                 self.card = 1
 
-            elif used == "glasses":
+            elif used == "glasses": #Basically just for users specifically (might move this to players only actually)
                 if shared_gun.barrel[-1] == "loaded":
                     print("loaded")
                 else:
                     print("empty")
 
-            self.items.remove(used)  
-            self.usecan = 0
+            self.items.remove(used)  #removes the iten used from your item list 
+            self.usecan = 0 #removes your rights to use, you can only shoot now
                 
             
     

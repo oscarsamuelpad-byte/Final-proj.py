@@ -26,7 +26,7 @@ class bucky(person):
             self.items.remove(used)  
             self.usecan = 0
     
-    def action(self, you):
+    def action(self, you): #automation of bucky's actions (non-player)
         usable = [item for item in self.items if item != "bandage" or self.health < 3]
 
         if usable:
@@ -42,6 +42,11 @@ class bucky(person):
 
         self.shoot(selected)
         self.known = 0
+
+    def commit(self):
+        if state.turn == 0:
+            self.action()
+
 
 
         
