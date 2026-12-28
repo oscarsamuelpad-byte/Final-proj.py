@@ -8,7 +8,7 @@ class person:
         self.usecan = usecan
         self.card = card
 
-    def shoot(self, selected, gun):
+    def shoot(self, selected):
         shot = gun.barrel.pop()
         if shot == "loaded":
             selected.health -= 1
