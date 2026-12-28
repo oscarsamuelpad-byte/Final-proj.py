@@ -7,3 +7,5 @@ class gun:
     def reload(self):
         for i in range(3):
             self.barrel.append(random.choice(["loaded", "empty"]))
+
+shared_gun = gun() #anticrash
