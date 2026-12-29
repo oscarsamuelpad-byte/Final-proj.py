@@ -13,6 +13,6 @@ class gameState:
             shared_gun.reload() #name speaks for itself, reloads. look to gun.py for details
 
 state= gameState() #anticrash
-state.roundcheck() #reloads start of round
+state.roundcheck() #reloads (and gives item after first round) at the start of the round
 
 
