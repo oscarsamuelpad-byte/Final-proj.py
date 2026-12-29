@@ -4,6 +4,7 @@ from items import give_items
 class gameState:
     def __init__(self, turn=1):
         self.turn = turn #turn counter (1 for you, 0 for bucky)
+        self.players = [] #Implemented same lesson from person.py, way shorter to do this instead
 
     def roundCheck(self):
         if not shared_gun.barrel: #if the gun is empty

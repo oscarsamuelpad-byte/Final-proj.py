@@ -1,11 +1,10 @@
 from gun import shared_gun
 from gameState import state
-from items import AvailableItems, MaxItems
 
 class person:
-    def __init__(self, health=3, items=None, usecan = 1, extra = 0): #Every entity (you included) presets
+    def __init__(self, health=3, usecan = 1, extra = 0): #Every entity (you included) presets
         self.health = health # by default 3 to start the game
-        self.items = [] if items is None else items # so that you and bucky can have different items
+        self.items = [] # just made it list, because its shorter when compared to older if else stuff
         self.usecan = usecan # usecan, persons ability to use is 1 by default
         self.extra = extra #for the card things
 

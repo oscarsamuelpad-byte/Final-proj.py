@@ -4,9 +4,9 @@ from gameState import state
 import random
 
 class bucky(person):
-    def __init__(self, health=3, items=None, usecan = 1, extra = 0, seen = None):
-        super().__init__(health, items, usecan, extra)# inherits health, items, usecan, extra
-        self.seen = seen # special variable for bucky to know bullet status later on
+    def __init__(self):
+        super().__init__()# inherits __init__ of person
+        self.seen = None # Special trait to bucky since he's automated
 
 
     def use(self, used):
