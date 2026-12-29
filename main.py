@@ -47,12 +47,18 @@ while run:
             if selected:
                 preshot = selected.health #records preshot health
                 player.shoot(selected)  # performs player shot
-                if selected == dealer and selected.health < preshot:
+
+                if selected == dealer and selected.health < preshot: # What happens when player shoots dealer
                     hurt = True
                 else:
                     hurt = False
-                msg = "BOOM!" if selected.health < preshot else "*click* empty shot..."
+
+                if selected.health < preshot: # What msg to show depending on if loaded or empty shell
+                    msg = "BOOM!" 
+                else:
+                    msg = "*click* empty shot..."
                 bucky_time = now + 1500 #bucky no action for 1.5 seconds so players can read text and process
+
 
 
 
