@@ -30,6 +30,7 @@ msg = "It's Bucky or You... "
 bucky_time = 0
 reset_time = 0
 flash_time = 0
+explode_start = None
 hurt = False #This is for bucky status for changing when he looks hurt or not
 
 run = True
@@ -61,6 +62,7 @@ while run:
                 if dealer.health < preshot_bucky: # What msg to show depending on if loaded or empty shell
                     hurt = True
                     msg = "BOOM!"
+                    explode_start = now
                 elif player.health < preshot_player:
                     msg = "Oops"
                     hurt = False
@@ -92,7 +94,7 @@ while run:
             flash_time = now + 400
         elif dealer.health < preshot_bucky:
             msg = "That oughta hurt for poor Bucky!"
-            #PLAN TO ADD EXPLODING GIF ON BUCKY
+            explode_start = now
         else:
             msg = " *click* Unlucky Bucky!"
         bucky_time = now + 1500
@@ -108,6 +110,11 @@ while run:
     screen.blit(img["me"], me_box)
     for slot, item in zip(inv_slots, player.items):
         screen.blit(img[item], slot)
+
+    if explode_start != None:
+        number = (now - explode_start) // 80
+        if number < len(img["explode"]):
+            screen.blit(img["explode"][number], bucky_box)
 
     write(f"Bucky's HP: {dealer.health}", 40, 40)
     write(f"Your HP: {player.health}", 40, 650)

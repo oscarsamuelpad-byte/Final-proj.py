@@ -17,4 +17,5 @@ def load_all():
         "glasses": load_img("item_Glasses", (120, 120)),
         "card": load_img("item_Card", (120, 120)),
         "bandage": load_img("item_Bandage", (120, 120)),
+        "explode": [load_img(f"{i}_exp", (250, 250)) for i in range(16)],
     }
