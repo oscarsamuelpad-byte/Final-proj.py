@@ -44,6 +44,16 @@ while run:
             elif me_box.collidepoint(event.pos):
                 selected = player
 
+            if selected:
+                preshot = selected.health #records preshot health
+                player.shoot(selected)  # performs player shot
+                if selected == dealer and selected.health < preshot:
+                    hurt = True
+                else:
+                    hurt = False
+                msg = "BOOM!" if selected.health < preshot else "*click* empty shot..."
+                bucky_time = now + 1500 #bucky no action for 1.5 seconds so players can read text and process
+
 
 
 
