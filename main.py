@@ -88,9 +88,9 @@ while run:
 
     screen.fill("darkolivegreen")
     if hurt:
-        screen.blit(img["hurt", bucky_box])
+        screen.blit(img["hurt"], bucky_box)
     else:
-        screen.blit(img["bucky", bucky_box])
+        screen.blit(img["bucky"], bucky_box)
     screen.blit(img["gun"], (490, 340))
     screen.blit(img["me"], me_box)
     for slot, item in zip(inv_slots, player.items):
