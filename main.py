@@ -29,6 +29,7 @@ def write(text, x,y):
 msg = "It's Bucky or You... "
 bucky_time = 0
 reset_time = 0
+flash_time = 0
 hurt = False #This is for bucky status for changing when he looks hurt or not
 
 run = True
@@ -53,18 +54,20 @@ while run:
                 selected = player
 
             if selected:
-                preshot = selected.health #records preshot health
+                preshot_bucky = dealer.health #records preshot health
+                preshot_player= player.health
                 player.shoot(selected)  # performs player shot
 
-                if selected == dealer and selected.health < preshot: # What happens when player shoots dealer
+                if dealer.health < preshot_bucky: # What msg to show depending on if loaded or empty shell
                     hurt = True
-                else:
+                    msg = "BOOM!"
+                elif player.health < preshot_player:
+                    msg = "Oops"
                     hurt = False
-
-                if selected.health < preshot: # What msg to show depending on if loaded or empty shell
-                    msg = "BOOM!" 
+                    flash_time = now + 400
                 else:
                     msg = "*click* empty shot..."
+                    hurt = False
                 bucky_time = now + 1500 #bucky no action for 1.5 seconds so players can read text and process
                 reset_time = now + 1500
             else:
@@ -80,14 +83,16 @@ while run:
                         break
 
     if state.turn == 0 and alive and now >= bucky_time: #BUCKY TURN!
-        preshot_player = player.health
-        preshot_bucky = dealer.health
+        preshot_bucky = dealer.health #records preshot health
+        preshot_player= player.health
         dealer.action(player)
         hurt = dealer.health < preshot_bucky
         if player.health < preshot_player:
             msg = "Lucky Bucky Scores! -1 HP"
+            flash_time = now + 400
         elif dealer.health < preshot_bucky:
             msg = "That oughta hurt for poor Bucky!"
+            #PLAN TO ADD EXPLODING GIF ON BUCKY
         else:
             msg = " *click* Unlucky Bucky!"
         bucky_time = now + 1500
@@ -111,6 +116,12 @@ while run:
         write("Bucky wins tonight!", 40, 360)
     elif dealer.health <= 0:
         write("R.I.P Bucky! You will NOT be missed!", 40, 360)
+
+    if now < flash_time:
+        white = pygame.Surface((1280, 720))
+        white.fill("white")
+        white.set_alpha((flash_time - now) * 255 // 400)
+        screen.blit(white, (0,0))
 
     pygame.display.flip()
     clock.tick(60)
