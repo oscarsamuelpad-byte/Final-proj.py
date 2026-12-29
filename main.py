@@ -102,7 +102,7 @@ while run:
     if player.health <= 0:
         write("Bucky wins tonight!", 40, 360)
     elif dealer.health <= 0:
-        write("R.I.P Bucky! You will NOT be missed!", 40, 650)
+        write("R.I.P Bucky! You will NOT be missed!", 40, 360)
 
     pygame.display.flip()
 
