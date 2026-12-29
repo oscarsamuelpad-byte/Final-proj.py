@@ -33,12 +33,6 @@ class person:
             elif used == "card": #gives you epic card status (basically you have another turn, look up for details)
                 self.extra = 1
 
-            elif used == "glasses": #Basically just for users specifically (might move this to players only actually)
-                if shared_gun.barrel[-1] == "loaded":
-                    print("loaded")
-                else:
-                    print("empty")
-
             self.items.remove(used)  #removes the iten used from your item list 
             self.usecan = 0 #removes your rights to use, you can only shoot now
                 
