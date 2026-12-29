@@ -10,7 +10,7 @@ def load_img(name, size):
 
 def load_all():
     return {
-        "bucky": load_img("bucky_defaultState", (250, 250)),
+        "bucky": load_img("bucky_Default", (250, 250)),
         "hurt": load_img("bucky_Inflicted", (250, 250)),
         "gun": load_img("game_Gun", (300, 100)),
         "me": load_img("game_Me", (200, 80)),
