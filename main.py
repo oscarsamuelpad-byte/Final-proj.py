@@ -15,6 +15,14 @@ font = pygame.font.Font(None, 40) # Will add better fonts :]
 img = load_all()
 
 
+bucky_box = pygame.Rect(515, 60, 250, 250)
+me_box = pygame.Rect(540, 460, 200, 80)
+inv_slots = [pygame.Rect(350 + i*150, 570, 120, 120) for i in range(4)] # basically make the boxes but 4 cus of the slots
+
+player = person()
+dealer = bucky()
+state.players = [player, dealer] #Finally using the list made in gameState
+
 run = True
 while run:
     for event in pygame.event.get():
