@@ -29,9 +29,24 @@ hurt = False #This is for bucky status for changing when he looks hurt or not
 
 run = True
 while run:
-    for event in pygame.event.get():
+    now = pygame.time.get.ticks()
+    alive = not state.isOver() #Basically for checking if game is over or not 
+
+    for event in pygame.event.get(): # Standard procedure, if quit via X button on window then quit blablabla
         if event.type == pygame.QUIT:
             run = False
+
+        elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
+              and state.turn == 1 and alive):
+            selected = None
+            if bucky_box.collidepoint(event.pos):
+                selected = dealer
+            elif me_box.collidepoint(event.pos):
+                selected = player
+
+
+
+
 
     screen.fill("darkolivegreen")
     pygame.draw.rect(screen, "green", (490, 640, 300, 80))
