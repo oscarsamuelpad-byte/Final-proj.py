@@ -19,6 +19,6 @@ class gameState:
         return False #passed if return true is YA
 
 state= gameState() #anticrash
-state.roundcheck() #reloads (and gives item after first round) at the start of the round
+state.roundCheck() #reloads (and gives item after first round) at the start of the round
 
 
