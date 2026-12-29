@@ -24,7 +24,7 @@ dealer = bucky()
 state.players = [player, dealer] #Finally using the list made in gameState
 
 def write(text, x,y):
-    screen.blit(font.render(text, True, "white", (x,y)))
+    screen.blit(font.render(text, True, "white"), (x,y))
 
 msg = "It's Bucky or You... "
 bucky_time = 0
@@ -96,13 +96,13 @@ while run:
     for slot, item in zip(inv_slots, player.items):
         screen.blit(img[item], slot)
 
-    write(f"Bucky's HP: {dealer.health}", (40, 40))
-    write(f"Your HP: {player.health}", (40, 650))
+    write(f"Bucky's HP: {dealer.health}", 40, 40)
+    write(f"Your HP: {player.health}", 40, 650)
     write(msg, 40, 325)
     if player.health <= 0:
-        write("Bucky wins tonight!")
+        write("Bucky wins tonight!", 40, 360)
     elif dealer.health <= 0:
-        write("R.I.P Bucky! You will NOT be missed!")
+        write("R.I.P Bucky! You will NOT be missed!", 40, 650)
 
     pygame.display.flip()
 
