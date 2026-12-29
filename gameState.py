@@ -12,6 +12,12 @@ class gameState:
                 give_items(p)
             shared_gun.reload() #name speaks for itself, reloads. look to gun.py for details
 
+    def isOver(self):
+        for p in self.players:
+            if p.health <=0: #checks the list of players
+                return True #returns True and signify game is over
+        return False #passed if return true is YA
+
 state= gameState() #anticrash
 state.roundcheck() #reloads (and gives item after first round) at the start of the round
 
