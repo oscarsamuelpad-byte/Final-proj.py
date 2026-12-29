@@ -96,8 +96,8 @@ while run:
     for slot, item in zip(inv_slots, player.items):
         screen.blit(img[item], slot)
 
-    write(f"Bucky's HP: {dealer.health}", 40, 40)
-    write(f"Your HP: {player.health}", 40, 650)
+    write(f"Bucky's HP: {dealer.health}", (40, 40))
+    write(f"Your HP: {player.health}", (40, 650))
     write(msg, 40, 325)
     if player.health <= 0:
         write("Bucky wins tonight!")
