@@ -58,7 +58,16 @@ while run:
                 else:
                     msg = "*click* empty shot..."
                 bucky_time = now + 1500 #bucky no action for 1.5 seconds so players can read text and process
-
+            else:
+                for slot, item in zip(inv_slots, player.items):
+                    if slot.collidepoint(event.pos) and player.usecan == 1:
+                        shell = shared_gun.barrel[-1]
+                        player.use(item)
+                        if item == "glasses":
+                            msg = "Your fate is:" + shell
+                        else:
+                            msg = "You used" + item
+                        break
 
 
 
