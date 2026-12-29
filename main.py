@@ -30,6 +30,7 @@ msg = "It's Bucky or You... "
 bucky_time = 0
 reset_time = 0
 flash_time = 0
+reload_time = 0
 explode_start = None
 hurt = False #This is for bucky status for changing when he looks hurt or not
 
@@ -58,6 +59,8 @@ while run:
                 preshot_bucky = dealer.health #records preshot health
                 preshot_player= player.health
                 player.shoot(selected)  # performs player shot
+                if len(shared_gun.barrel) == 3:
+                    reload_time = now + 2000
 
                 if dealer.health < preshot_bucky: # What msg to show depending on if loaded or empty shell
                     hurt = True
@@ -88,6 +91,8 @@ while run:
         preshot_bucky = dealer.health #records preshot health
         preshot_player= player.health
         dealer.action(player)
+        if len(shared_gun.barrel) == 3:
+            reload_time = now + 2000
         hurt = dealer.health < preshot_bucky
         if player.health < preshot_player:
             msg = "Lucky Bucky Scores! -1 HP"
@@ -119,6 +124,9 @@ while run:
     write(f"Bucky's HP: {dealer.health}", 40, 40)
     write(f"Your HP: {player.health}", 40, 650)
     write(msg, 40, 325)
+
+    if now < reload_time:
+        write("Reloading... +2 New Items.. ENJOY!", 40, 290)
     if player.health <= 0:
         write("Bucky wins tonight!", 40, 360)
     elif dealer.health <= 0:
