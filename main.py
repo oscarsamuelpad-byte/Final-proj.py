@@ -23,6 +23,10 @@ player = person()
 dealer = bucky()
 state.players = [player, dealer] #Finally using the list made in gameState
 
+msg = "It's Bucky or You... "
+bucky_time = 0
+hurt = False #This is for bucky status for changing when he looks hurt or not
+
 run = True
 while run:
     for event in pygame.event.get():
