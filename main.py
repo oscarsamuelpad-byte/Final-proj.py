@@ -69,8 +69,18 @@ while run:
                             msg = "You used" + item
                         break
 
-
-
+    if state.turn == 0 and alive and now >= bucky_time: #BUCKY TURN!
+        preshot_player = player.health
+        preshot_bucky = dealer.health
+        dealer.action(player)
+        hurt = dealer.health < preshot_bucky
+        if player.health < preshot_player:
+            msg = "Lucky Bucky Scores! -1 HP"
+        elif dealer.health < preshot_bucky:
+            msg = "That oughta hurt for poor Bucky!"
+        else:
+            msg = " *click* Unlucky Bucky!"
+        bucky_time = now + 1500
 
 
     screen.fill("darkolivegreen")
