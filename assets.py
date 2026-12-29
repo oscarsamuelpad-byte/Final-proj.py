@@ -8,6 +8,9 @@ def load_img(name, size):
     img = pygame.image.load(path).convert_alpha()
     return pygame.transform.scale(img, size)
 
+def load_sound(name):
+    return pygame.mixer.Sound(os.path.join(assets, name + ".wav"))
+
 def load_all():
     return {
         "bucky": load_img("bucky_Default", (250, 250)),

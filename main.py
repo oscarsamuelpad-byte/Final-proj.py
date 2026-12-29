@@ -4,7 +4,7 @@ from person import person
 from bucky import bucky
 from gameState import state
 from gun import shared_gun
-from assets import load_all
+from assets import load_all, load_sound
 
 
 pygame.init()
@@ -65,10 +65,12 @@ while run:
                 if dealer.health < preshot_bucky: # What msg to show depending on if loaded or empty shell
                     hurt = True
                     msg = "BOOM!"
+                    boom.play()
                     explode_start = now
                 elif player.health < preshot_player:
                     msg = "Oops"
                     hurt = False
+                    boom.play()
                     flash_time = now + 400
                 else:
                     msg = "*click* empty shot..."
@@ -96,9 +98,11 @@ while run:
         hurt = dealer.health < preshot_bucky
         if player.health < preshot_player:
             msg = "Lucky Bucky Scores! -1 HP"
+            boom.play()
             flash_time = now + 400
         elif dealer.health < preshot_bucky:
             msg = "That oughta hurt for poor Bucky!"
+            boom.play()
             explode_start = now
         else:
             msg = " *click* Unlucky Bucky!"
@@ -115,6 +119,8 @@ while run:
     screen.blit(img["me"], me_box)
     for slot, item in zip(inv_slots, player.items):
         screen.blit(img[item], slot)
+
+    boom = load_sound("explosion")
 
     if explode_start != None:
         number = (now - explode_start) // 80
