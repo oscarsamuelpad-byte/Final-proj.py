@@ -4,9 +4,9 @@ from gameState import state
 import random
 
 class bucky(person):
-    def __init__(self, health=3, items=None, usecan = 1, extra = 0, known = 0):
+    def __init__(self, health=3, items=None, usecan = 1, extra = 0, seen = None):
         super().__init__(health, items, usecan, extra)# inherits health, items, usecan, extra
-        self.known = known # special variable for bucky to know bullet status later on
+        self.seen = seen # special variable for bucky to know bullet status later on
 
 
     def use(self, used):
@@ -18,8 +18,7 @@ class bucky(person):
                 self.extra = 1
 
             elif used == "glasses": # special to bucky
-                if shared_gun.barrel[-1] == "loaded": 
-                    self.known = 1 # bucky now knows
+                self.seen = shared_gun.barrel[-1]
 
             self.items.remove(used)  #removes whatever was used by bucky
             self.usecan = 0 # can no longer use
@@ -33,17 +32,17 @@ class bucky(person):
             else:
                 self.use(random.choice(usable))#else just randomise pick whatever is usable
 
-        if self.known:
+        if self.seen == "loaded":
             selected = player # bucky will select player as target if he knows the bullet is loadded
+        elif self.seen == "empty":
+            selected = self
         else:
             selected = random.choice([self, player]) # randomly decides whether to shoot himself or player
 
         self.shoot(selected) # automated action of bucky that shoots after using items
-        self.known = 0 # removes his bias to shoot you
+        self.seen = None # removes his bias to shoot you
 
-    def commit(self):
-        if state.turn == 0:
-            self.action()
+
 
 
 
