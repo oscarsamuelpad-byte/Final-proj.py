@@ -28,12 +28,17 @@ def write(text, x,y):
 
 msg = "It's Bucky or You... "
 bucky_time = 0
+reset_time = 0
 hurt = False #This is for bucky status for changing when he looks hurt or not
 
 run = True
 while run:
     now = pygame.time.get_ticks()
     alive = not state.isOver() #Basically for checking if game is over or not 
+
+    if alive and now >= reset_time:
+        msg = "It's Bucky or You..."
+        hurt = False
 
     for event in pygame.event.get(): # Standard procedure, if quit via X button on window then quit blablabla
         if event.type == pygame.QUIT:
@@ -61,15 +66,17 @@ while run:
                 else:
                     msg = "*click* empty shot..."
                 bucky_time = now + 1500 #bucky no action for 1.5 seconds so players can read text and process
+                reset_time = now + 1500
             else:
                 for slot, item in zip(inv_slots, player.items):
                     if slot.collidepoint(event.pos) and player.usecan == 1:
                         shell = shared_gun.barrel[-1]
                         player.use(item)
                         if item == "glasses":
-                            msg = "Your fate is:" + shell
+                            msg = "Your fate is: " + shell
                         else:
-                            msg = "You used" + item
+                            msg = "You used " + item
+                        reset_time = now + 3000
                         break
 
     if state.turn == 0 and alive and now >= bucky_time: #BUCKY TURN!
@@ -84,6 +91,7 @@ while run:
         else:
             msg = " *click* Unlucky Bucky!"
         bucky_time = now + 1500
+        reset_time = now + 1500
 
 
     screen.fill("darkolivegreen")
@@ -105,5 +113,6 @@ while run:
         write("R.I.P Bucky! You will NOT be missed!", 40, 360)
 
     pygame.display.flip()
+    clock.tick(60)
 
 pygame.quit()
