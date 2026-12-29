@@ -32,7 +32,7 @@ hurt = False #This is for bucky status for changing when he looks hurt or not
 
 run = True
 while run:
-    now = pygame.time.get.ticks()
+    now = pygame.time.get_ticks()
     alive = not state.isOver() #Basically for checking if game is over or not 
 
     for event in pygame.event.get(): # Standard procedure, if quit via X button on window then quit blablabla
