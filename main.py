@@ -23,6 +23,9 @@ player = person()
 dealer = bucky()
 state.players = [player, dealer] #Finally using the list made in gameState
 
+def write(text, x,y):
+    screen.blit(font.render(text, True, "white", (x,y)))
+
 msg = "It's Bucky or You... "
 bucky_time = 0
 hurt = False #This is for bucky status for changing when he looks hurt or not
@@ -84,7 +87,23 @@ while run:
 
 
     screen.fill("darkolivegreen")
-    pygame.draw.rect(screen, "green", (490, 640, 300, 80))
+    if hurt:
+        screen.blit(img["hurt", bucky_box])
+    else:
+        screen.blit(img["bucky", bucky_box])
+    screen.blit(img["gun"], (490, 340))
+    screen.blit(img["me"], me_box)
+    for slot, item in zip(inv_slots, player.items):
+        screen.blit(img[item], slot)
+
+    write(f"Bucky's HP: {dealer.health}, 40, 40")
+    write(f"Your HP: {player.health}, 40, 650")
+    write(msg, 40, 325)
+    if player.health <= 0:
+        write("Bucky wins tonight!")
+    elif dealer.health <= 0:
+        write("R.I.P Bucky! You will NOT be missed!")
+
     pygame.display.flip()
 
 pygame.quit()
