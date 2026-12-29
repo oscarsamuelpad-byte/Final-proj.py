@@ -1,3 +1,3 @@
 
-Available = ["bandage", "card", "glasses"]
-Max = 4
+AvailableItems = ["bandage", "card", "glasses"]
+MaxItems = 4

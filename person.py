@@ -1,6 +1,6 @@
 from gun import shared_gun
 from gameState import state
-
+from items import AvailableItems, MaxItems
 class person:
     def __init__(self, health=3, items=None, usecan = 1, extra = 0): #Every entity (you included) presets
         self.health = health # by default 3 to start the game
