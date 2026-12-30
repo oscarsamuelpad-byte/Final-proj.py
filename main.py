@@ -81,7 +81,7 @@ while run: #NOW RUNNING!
             state.players = []
             state.roundCheck()
             state.players = [player, dealer]
-            state.turn = 1 # So its player's turn
+            state.playerTurn = True # So its player's turn
 
             msg = "It's Bucky or You..."
             bucky_time = reset_time = flash_time = reload_time = 0
@@ -90,7 +90,7 @@ while run: #NOW RUNNING!
             item_done = False
 
         elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
-              and state.turn == 1 and not state.isOver()): #What happens if players turn and they click...
+              and state.playerTurn and not state.isOver()): #What happens if players turn and they click...
             selected = None
             if bucky_box.collidepoint(event.pos): #THE BUCKY BOX CLICKED
                 selected = dealer
@@ -145,7 +145,7 @@ while run: #NOW RUNNING!
                         reset_time = now + 3000
                         break #break the loop after 
 
-    if state.turn == 0 and not state.isOver() and now >= bucky_time and now >= reload_time: #BUCKY TURN! # Wanna add: Bucky will move only when now time >= bucky_time and reload_time so not too fast
+    if not state.playerTurn and not state.isOver() and now >= bucky_time and now >= reload_time: #BUCKY TURN! # Wanna add: Bucky will move only when now time >= bucky_time and reload_time so not too fast
         if not item_done:
             usedItem = dealer.choose_use() # Tells bucky to use, catches return made in bucky.py
             item_done =True #Record that Bucky has used, cannot use anymore

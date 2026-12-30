@@ -19,7 +19,7 @@ class person:
         if self.extra: #checks if the card to have another turn is owned
             self.extra = False
         else:
-            state.turn = 1 - state.turn #NEXT TURN! (also dont confuse, it basically goes 0101010)
+            state.playerTurn = not state.playerTurn #NEXT TURN! (also dont confuse, it basically goes 0101010)
 
         self.usecan = True #gives you the ability to use again
         state.roundCheck()
