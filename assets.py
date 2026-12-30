@@ -21,4 +21,5 @@ def load_all():
         "card": load_img("item_Card", (120, 120)),
         "bandage": load_img("item_Bandage", (120, 120)),
         "explode": [load_img(f"{i}_exp", (250, 250)) for i in range(16)],
+        "gameboy": load_img("screen", (435, 705)),
     }

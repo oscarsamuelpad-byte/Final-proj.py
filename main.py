@@ -11,7 +11,7 @@ pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 pygame.display.set_caption("BuckshotPy")
 clock = pygame.time.Clock()
-font = pygame.font.Font(None, 40) # Will add better fonts :]
+font = pygame.font.Font(None, 28) # Will add better fonts :]
 img = load_all()
 boom = load_sound("explosion")
 reload = load_sound("reload")
@@ -24,7 +24,8 @@ buckyUse = load_sound("buckyUse")
 
 bucky_box = pygame.Rect(515, 60, 250, 250)
 me_box = pygame.Rect(540, 460, 200, 80)
-inv_slots = [pygame.Rect(350 + i*150, 570, 120, 120) for i in range(4)] # basically make the boxes but 4 cus of the slots
+inv_slots = [pygame.Rect(1100, 75 + i*150, 120, 120) for i in range(4)] # basically make the boxes but 4 cus of the slots
+gb_screen = pygame.Rect(125, 140, 210, 240)
 
 player = person()
 dealer = bucky()
@@ -32,8 +33,17 @@ state.players = [player, dealer] #Finally using the list made in gameState
 item_done = False
 
 
-def write(text, x,y):
-    screen.blit(font.render(text, True, "white"), (x,y))
+def write(text, y):
+    line = ""
+    for word in text.split():
+        test = (line + " " + word).strip()
+        if font.size(test)[0] > gb_screen.width and line:
+            screen.blit(font.render(line, True, (15, 56, 15)), (gb_screen.x, y))
+            line = word
+            y += 22
+        else:
+            line = test
+    screen.blit(font.render(line, True, (15, 56, 15)), (gb_screen.x, y))
 
 msg = "It's Bucky or You... "
 bucky_time = 0
@@ -66,7 +76,7 @@ while run:
 
             if selected:
                 shot = player.shoot(selected)
-                if len(shared_gun.barrel) == 3:
+                if len(shared_gun.barrel) == 3 and not state.isOver():
                     reload_time = now + 2000
                     reload.play()
 
@@ -116,7 +126,7 @@ while run:
         else:
             selected, shot = dealer.choose_shoot(player)
             item_done = False
-            if len(shared_gun.barrel) == 3:
+            if len(shared_gun.barrel) == 3 and not state.isOver:
                 reload.play()
                 reload_time = now + 2000
             if selected == player and shot == "loaded":
@@ -141,6 +151,8 @@ while run:
 
 
     screen.fill("darkolivegreen")
+    screen.blit(img["gameboy"], (4,14))
+
     if hurt:
         screen.blit(img["hurt"], bucky_box)
     else:
@@ -157,16 +169,16 @@ while run:
         if number < len(img["explode"]):
             screen.blit(img["explode"][number], bucky_box)
 
-    write(f"Bucky's HP: {dealer.health}", 40, 40)
-    write(f"Your HP: {player.health}", 40, 650)
-    write(msg, 40, 325)
+    write(f"Bucky's HP: {dealer.health}", 150)
+    write(f"Your HP: {player.health}", 175)
+    write(msg, 215)
 
     if now < reload_time:
-        write("Reloading... +2 New Items.. ENJOY!", 40, 290)
+        write("Reloading... +2 New Items.. ENJOY!", 315)
     if player.health <= 0:
-        write("Bucky wins tonight!", 40, 360)
+        write("Bucky wins tonight!", 315)
     elif dealer.health <= 0:
-        write("R.I.P Bucky! You will NOT be missed!", 40, 360)
+        write("R.I.P Bucky! You will NOT be missed!", 315)
 
     if now < flash_time:
         white = pygame.Surface((1280, 720))
