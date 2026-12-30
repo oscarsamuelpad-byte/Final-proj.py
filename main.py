@@ -126,7 +126,7 @@ while run: #NOW RUNNING!
                 reset_time = now + 1500
             else: #What happens when you dont click any of the players
                 for slot, item in zip(inv_slots, player.items): # Checks the slot and item using names of slot and item
-                    if slot.collidepoint(event.pos) and player.usecan == 1: #If that slot is clicked
+                    if slot.collidepoint(event.pos) and player.usecan: #If that slot is clicked
                         shell = shared_gun.barrel[-1] #saves the shell info for glasses
                         player.use(item) #Use item correlating to 
 

@@ -10,18 +10,18 @@ class bucky(person):
 
 
     def use(self, used):
-        if self.usecan == 1 and used in self.items: #if havent use item and whatever is used is in the self item
+        if self.usecan and used in self.items: #if havent use item and whatever is used is in the self item
             if used == "bandage":
                 self.health = min(self.health + 1, 3)#heal up to 3 only 
             
             elif used == "card":
-                self.extra = 1
+                self.extra = True
 
             elif used == "glasses": # special to bucky
                 self.seen = shared_gun.barrel[-1]
 
             self.items.remove(used)  #removes whatever was used by bucky
-            self.usecan = 0 # can no longer use
+            self.usecan = False # can no longer use
 
 
     def choose_use(self):
