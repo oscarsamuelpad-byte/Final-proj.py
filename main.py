@@ -175,7 +175,7 @@ while run: #NOW RUNNING!
                 msg = "*click* Bucky shoots himself... No Bullets! He goes again!"
                 empty.play()
             elif selected == player and shot =="empty":
-                msg = " *click* Bucky shoot you! No Bullets..."
+                msg = " *click* Bucky shoots you! No Bullets..."
                 empty.play()
                 
         bucky_time = now + 1500 #bucky_time is so that he has to wait for 1.5 seconds until he can move again
