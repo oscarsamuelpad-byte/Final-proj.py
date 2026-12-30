@@ -22,6 +22,7 @@ heal = load_sound("heal")
 card = load_sound("card")
 visible = load_sound("visible")
 buckyUse = load_sound("buckyUse")
+restart = load_sound("restart")
 
 #Used for the hover box, its a dictionary
 item_info = {
@@ -75,6 +76,7 @@ while run: #NOW RUNNING!
         if event.type == pygame.QUIT:
             run = False
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_r: # What happens when restart is activated
+            restart.play()
             player = person()
             dealer = bucky()
             shared_gun.barrel.clear()
@@ -110,7 +112,7 @@ while run: #NOW RUNNING!
                     boom.play()
                     explode_start = now
                 elif selected == player and shot == "loaded":
-                    msg = "Oops"
+                    msg = "Oops... That was a bullet to yourself!"
                     boom.play()
                     flash_time = now + 400
                 elif selected == dealer and shot == "empty":
