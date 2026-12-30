@@ -18,7 +18,7 @@ class gameState:
                 return True #returns True and signify game is over
         return False #passed if return true is YA
 
-state= gameState() #anticrash
+state= gameState() #builds usable state from gameState class
 state.roundCheck() #reloads (and gives item after first round) at the start of the round
 
 
