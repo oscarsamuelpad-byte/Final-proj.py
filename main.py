@@ -16,6 +16,9 @@ img = load_all()
 boom = load_sound("explosion")
 reload = load_sound("reload")
 empty = load_sound("click")
+heal = load_sound("heal")
+card = load_sound("card")
+visible = load_sound("visible")
 
 
 bucky_box = pygame.Rect(515, 60, 250, 250)
@@ -87,10 +90,15 @@ while run:
                     if slot.collidepoint(event.pos) and player.usecan == 1:
                         shell = shared_gun.barrel[-1]
                         player.use(item)
-                        if item == "glasses":
+                        if item == "bandage":
+                            heal.play()
+                            msg = "+1 HP... Bandage Used!"
+                        elif item == "card":
+                            card.play()
+                            msg = "Next turn's yours"
+                        elif item == "glasses":
                             msg = "Your fate is: " + shell
-                        else:
-                            msg = "You used " + item
+                            visible.play()
                         reset_time = now + 3000
                         break
 
