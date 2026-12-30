@@ -39,8 +39,9 @@ class bucky(person):
         else:
             selected = random.choice([self, player]) # randomly decides whether to shoot himself or player
 
-        self.shoot(selected) # automated action of bucky that shoots after using items
+        shot = self.shoot(selected) # automated action of bucky that shoots after using items
         self.seen = None # removes his bias to shoot you
+        return selected, shot
 
 
 

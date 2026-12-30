@@ -24,6 +24,7 @@ class person:
 
         self.usecan = 1 #gives you the ability to use again
         state.roundCheck()
+        return shot
 
     def use(self, used):#The ability to use (giving life to items)
         if self.usecan == 1 and used in self.items:

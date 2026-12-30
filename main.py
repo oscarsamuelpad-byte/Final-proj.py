@@ -13,6 +13,9 @@ pygame.display.set_caption("BuckshotPy")
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 40) # Will add better fonts :]
 img = load_all()
+boom = load_sound("explosion")
+reload = load_sound("reload")
+empty = load_sound("click")
 
 
 bucky_box = pygame.Rect(515, 60, 250, 250)
@@ -56,25 +59,27 @@ while run:
                 selected = player
 
             if selected:
-                preshot_bucky = dealer.health #records preshot health
-                preshot_player= player.health
-                player.shoot(selected)  # performs player shot
+                shot = player.shoot(selected)
                 if len(shared_gun.barrel) == 3:
                     reload_time = now + 2000
+                    reload.play()
 
-                if dealer.health < preshot_bucky: # What msg to show depending on if loaded or empty shell
+                if selected == dealer and shot == "loaded": # What msg to show depending on if loaded or empty shell
                     hurt = True
                     msg = "BOOM!"
                     boom.play()
                     explode_start = now
-                elif player.health < preshot_player:
+                elif selected == player and shot == "loaded":
                     msg = "Oops"
-                    hurt = False
                     boom.play()
                     flash_time = now + 400
-                else:
+                elif selected == dealer and shot == "empty":
                     msg = "*click* empty shot..."
-                    hurt = False
+                    empty.play()
+                elif selected == player and shot == "empty":
+                    msg = "*click* empty shot! Go Again!"
+                    empty.play()
+
                 bucky_time = now + 1500 #bucky no action for 1.5 seconds so players can read text and process
                 reset_time = now + 1500
             else:
@@ -89,23 +94,26 @@ while run:
                         reset_time = now + 3000
                         break
 
-    if state.turn == 0 and alive and now >= bucky_time: #BUCKY TURN!
-        preshot_bucky = dealer.health #records preshot health
-        preshot_player= player.health
-        dealer.action(player)
+    if state.turn == 0 and alive and now >= bucky_time and now >= reload_time: #BUCKY TURN!
+        selected, shot = dealer.action(player)
         if len(shared_gun.barrel) == 3:
+            reload.play()
             reload_time = now + 2000
-        hurt = dealer.health < preshot_bucky
-        if player.health < preshot_player:
+        if selected == player and shot == "loaded":
             msg = "Lucky Bucky Scores! -1 HP"
             boom.play()
             flash_time = now + 400
-        elif dealer.health < preshot_bucky:
+        elif selected == dealer and shot == "loaded":
             msg = "That oughta hurt for poor Bucky!"
             boom.play()
+            hurt = True
             explode_start = now
-        else:
+        elif selected == dealer and shot =="empty":
+            msg = "*click* Bucky shoots himself... No Bullets! He goes again!"
+            empty.play()
+        elif selected == player and shot =="empty":
             msg = " *click* Unlucky Bucky!"
+            empty.play()
         bucky_time = now + 1500
         reset_time = now + 1500
 
@@ -120,7 +128,7 @@ while run:
     for slot, item in zip(inv_slots, player.items):
         screen.blit(img[item], slot)
 
-    boom = load_sound("explosion")
+
 
     if explode_start != None:
         number = (now - explode_start) // 80
