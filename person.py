@@ -5,7 +5,7 @@ class person:
     def __init__(self, health=3, usecan = True, extra = False): #Every entity (you included) presets
         self.health = health # by default 3 to start the game
         self.items = [] # just made it list, because its shorter when compared to older if else stuff
-        self.usecan = usecan # usecan, persons ability to use is 1 by default
+        self.usecan = usecan # usecan, persons ability to use is True by default
         self.extra = extra #for the card things
 
     def shoot(self, selected): #The ability to shoot
