@@ -237,7 +237,7 @@ while run: #NOW RUNNING!
         white.set_alpha((flash_time - now) * 255 // 400) #fades
         screen.blit(white, (0,0)) #Where to draw it
 
-    pygame.display.flip()
+    pygame.display.flip() #Basically reveals everything blit, fill, draw
     clock.tick(60)
 
 pygame.quit()
