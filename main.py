@@ -19,6 +19,7 @@ empty = load_sound("click")
 heal = load_sound("heal")
 card = load_sound("card")
 visible = load_sound("visible")
+buckyUse = load_sound("buckyUse")
 
 
 bucky_box = pygame.Rect(515, 60, 250, 250)
@@ -28,6 +29,8 @@ inv_slots = [pygame.Rect(350 + i*150, 570, 120, 120) for i in range(4)] # basica
 player = person()
 dealer = bucky()
 state.players = [player, dealer] #Finally using the list made in gameState
+item_done = False
+
 
 def write(text, x,y):
     screen.blit(font.render(text, True, "white"), (x,y))
@@ -103,27 +106,38 @@ while run:
                         break
 
     if state.turn == 0 and alive and now >= bucky_time and now >= reload_time: #BUCKY TURN!
-        selected, shot = dealer.action(player)
-        if len(shared_gun.barrel) == 3:
-            reload.play()
-            reload_time = now + 2000
-        if selected == player and shot == "loaded":
-            msg = "Lucky Bucky Scores! -1 HP"
-            boom.play()
-            flash_time = now + 400
-        elif selected == dealer and shot == "loaded":
-            msg = "That oughta hurt for poor Bucky!"
-            boom.play()
-            hurt = True
-            explode_start = now
-        elif selected == dealer and shot =="empty":
-            msg = "*click* Bucky shoots himself... No Bullets! He goes again!"
-            empty.play()
-        elif selected == player and shot =="empty":
-            msg = " *click* Unlucky Bucky!"
-            empty.play()
+        if not item_done:
+            usedItem = dealer.choose_use()
+            item_done =True
+            if usedItem:
+                buckyUse.play()
+                msg = "Bucky used " + usedItem
+
+        else:
+            selected, shot = dealer.choose_shoot(player)
+            item_done = False
+            if len(shared_gun.barrel) == 3:
+                reload.play()
+                reload_time = now + 2000
+            if selected == player and shot == "loaded":
+                msg = "Lucky Bucky Scores! -1 HP"
+                boom.play()
+                flash_time = now + 400
+            elif selected == dealer and shot == "loaded":
+                msg = "That oughta hurt for poor Bucky!"
+                boom.play()
+                hurt = True
+                explode_start = now
+            elif selected == dealer and shot =="empty":
+                msg = "*click* Bucky shoots himself... No Bullets! He goes again!"
+                empty.play()
+            elif selected == player and shot =="empty":
+                msg = " *click* Unlucky Bucky!"
+                empty.play()
+                
         bucky_time = now + 1500
         reset_time = now + 1500
+            
 
 
     screen.fill("darkolivegreen")

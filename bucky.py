@@ -22,16 +22,21 @@ class bucky(person):
 
             self.items.remove(used)  #removes whatever was used by bucky
             self.usecan = 0 # can no longer use
-    
-    def action(self, player): #automation of bucky's actions (non-player)
+
+
+    def choose_use(self):
         usable = [item for item in self.items if item != "bandage" or self.health < 3] # bucky's usables are anything except bandage if his health is 3
+        used = None
 
         if usable:
             if self.health == 1 and "bandage" in usable: # critical case where bucky is 1 hp, will prioritise healing immediately before anything 
-                self.use("bandage")
+                used = "bandage"
             else:
-                self.use(random.choice(usable))#else just randomise pick whatever is usable
+                used = random.choice(usable)#else just randomise pick whatever is usable
+            self.use(used)
+            return used
 
+    def choose_shoot(self, player): #automation of bucky's actions (non-player)
         if self.seen == "loaded":
             selected = player # bucky will select player as target if he knows the bullet is loadded
         elif self.seen == "empty":
