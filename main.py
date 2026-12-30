@@ -70,6 +70,22 @@ while run:
     for event in pygame.event.get(): # Standard procedure, if quit via X button on window then quit blablabla
         if event.type == pygame.QUIT:
             run = False
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_r:
+            player = person()
+            dealer = bucky()
+            shared_gun.barrel.clear()
+            state.players = []
+            state.roundCheck()
+            state.players = [player, dealer]
+            state.turn = 1
+
+            msg = "It's Bucky or You..."
+            bucky_time = reset_time = flash_time = reload_time = 0
+            explode_start = None
+            hurt = False
+            item_done = False
+
+
 
         elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
               and state.turn == 1 and alive):
@@ -184,6 +200,12 @@ while run:
         write("Bucky wins tonight!", 315)
     elif dealer.health <= 0:
         write("R.I.P Bucky! You will NOT be missed!", 315)
+
+    if state.isOver():
+        write("Press R to restart", 370)
+    else:
+        hint = font.render("Press R to restart", True, "white")
+        screen.blit(hint, hint.get_rect(bottomright = (1260, 700)))
 
     for slot, item in zip(inv_slots, player.items):
         if slot.collidepoint(pygame.mouse.get_pos()):
