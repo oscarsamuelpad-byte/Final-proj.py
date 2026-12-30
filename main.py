@@ -209,7 +209,7 @@ while run: #NOW RUNNING!
     write(msg, 215) # msg that changes throughout the code, depending on what is happening
 
     #The bottom section of the screen
-    if now < reload_time: #Shows until now > reload_time -> normal state
+    if now < reload_time and alive: #Shows until now > reload_time -> normal state
         write("Reloading... +2 New Items.. ENJOY!", 315)
     if player.health <= 0:
         write("Bucky wins tonight!", 315)
