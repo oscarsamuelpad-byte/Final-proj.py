@@ -25,11 +25,14 @@ class bucky(person):
 
 
     def choose_use(self):
-        usable = [item for item in self.items if item != "bandage" or self.health < 3] # bucky's usables are anything except bandage if his health is 3
+        usable = []
+        for item in self.items:
+            if item != "bandage" or self.health < 3:
+                usable.append(item) # bucky's usables are anything except bandage if his health is 3
         used = None
 
         if usable:
-            if self.health == 1 and "bandage" in usable: # critical case where bucky is 1 hp, will prioritise healing immediately before anything 
+            if self.health == 1 and "bandage" in usable: # Prioritise healing immediately before anything, when HP is 1 
                 used = "bandage"
             else:
                 used = random.choice(usable)#else just randomise pick whatever is usable

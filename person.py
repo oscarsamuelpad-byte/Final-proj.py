@@ -12,8 +12,7 @@ class person:
         shot = shared_gun.barrel.pop() #Record the bullet shot for identification
         if shot == "loaded": #this is where identification is used
             selected.health -= 1
-            
-        elif shot == "empty": # not really needed but for simplicitys sake
+        elif shot == "empty":
             if selected == self: # cool but important feature, shoot self and empty will reward with extra turn
                 self.extra = 1
 

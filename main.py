@@ -37,8 +37,8 @@ inv_slots = [pygame.Rect(1100, 75 + i*150, 120, 120) for i in range(4)] # basica
 gb_screen = pygame.Rect(125, 140, 210, 240)
 
 #Setup for the amount of players in the game through a list made in gameState
-player = person()
-dealer = bucky()
+player = person() #building the player from person class
+dealer = bucky() #building the dealer from the bucky class
 state.players = [player, dealer] #Finally using the list made in gameState
 
 #Another thing for item use check for bucky
