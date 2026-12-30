@@ -66,9 +66,8 @@ hurt = False #This is for bucky status for changing when he looks hurt or not
 run = True
 while run: #NOW RUNNING!
     now = pygame.time.get_ticks()
-    alive = not state.isOver() #Basically for checking if game is over or not 
 
-    if alive and now >= reset_time: #normal state happens 1.5 second after every action
+    if not state.isOver() and now >= reset_time: #normal state happens 1.5 second after every action
         msg = "It's Bucky or You..."
         hurt = False
 
@@ -91,7 +90,7 @@ while run: #NOW RUNNING!
             item_done = False
 
         elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
-              and state.turn == 1 and alive): #What happens if players turn and they click...
+              and state.turn == 1 and not state.isOver()): #What happens if players turn and they click...
             selected = None
             if bucky_box.collidepoint(event.pos): #THE BUCKY BOX CLICKED
                 selected = dealer
@@ -100,7 +99,7 @@ while run: #NOW RUNNING!
 
             if selected: #Now what happens when they click such box?
                 shot = player.shoot(selected)
-                if len(shared_gun.barrel) == 3 and alive:
+                if len(shared_gun.barrel) == 3 and not state.isOver():
                     reload_time = now + 2000 # Sets a 2 second window after reload 
                     reload.play()
 
@@ -146,7 +145,7 @@ while run: #NOW RUNNING!
                         reset_time = now + 3000
                         break #break the loop after 
 
-    if state.turn == 0 and alive and now >= bucky_time and now >= reload_time: #BUCKY TURN! # Wanna add: Bucky will move only when now time >= bucky_time and reload_time so not too fast
+    if state.turn == 0 and not state.isOver() and now >= bucky_time and now >= reload_time: #BUCKY TURN! # Wanna add: Bucky will move only when now time >= bucky_time and reload_time so not too fast
         if not item_done:
             usedItem = dealer.choose_use() # Tells bucky to use, catches return made in bucky.py
             item_done =True #Record that Bucky has used, cannot use anymore
@@ -160,7 +159,7 @@ while run: #NOW RUNNING!
             item_done = False #Now that bucky has shot, next turn will allow him to use again
 
             #What happens depending on who bucky chooses to shoot, and what is shot
-            if len(shared_gun.barrel) == 3 and alive:
+            if len(shared_gun.barrel) == 3 and not state.isOver():
                 reload.play()
                 reload_time = now + 2000
             if selected == player and shot == "loaded":
@@ -212,7 +211,7 @@ while run: #NOW RUNNING!
     write(msg, 215) # msg that changes throughout the code, depending on what is happening
 
     #The bottom section of the screen
-    if now < reload_time and alive: #Shows until now > reload_time -> normal state
+    if now < reload_time and not state.isOver(): #Shows until now > reload_time -> normal state
         write("Reloading... +2 New Items.. ENJOY!", 315)
     if player.health <= 0:
         write("Bucky wins tonight!", 315)
@@ -220,7 +219,7 @@ while run: #NOW RUNNING!
         write("R.I.P Bucky! You will NOT be missed!", 315)
 
     #Under the other prompts so it doesnt cover
-    if not alive:
+    if state.isOver():
         write("Press R to restart", 370)
     else:
         hint = font.render("Press R to restart", True, "white")
