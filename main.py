@@ -21,6 +21,11 @@ card = load_sound("card")
 visible = load_sound("visible")
 buckyUse = load_sound("buckyUse")
 
+item_info = {
+    "bandage": "Heals 1 HP",
+    "card": "Next turn's yours!",
+    "glasses": "A peek into your future!",
+}
 
 bucky_box = pygame.Rect(515, 60, 250, 250)
 me_box = pygame.Rect(540, 460, 200, 80)
@@ -179,6 +184,15 @@ while run:
         write("Bucky wins tonight!", 315)
     elif dealer.health <= 0:
         write("R.I.P Bucky! You will NOT be missed!", 315)
+
+    for slot, item in zip(inv_slots, player.items):
+        if slot.collidepoint(pygame.mouse.get_pos()):
+            tip = font.render (item_info[item], True, "white")
+            box = tip.get_rect(topright = (pygame.mouse.get_pos()[0] - 10, pygame.mouse.get_pos()[1]+10))
+            pygame.draw.rect(screen, (15, 56, 15), box.inflate(16, 10))
+            screen.blit(tip, box)
+
+
 
     if now < flash_time:
         white = pygame.Surface((1280, 720))
