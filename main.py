@@ -23,6 +23,7 @@ card = load_sound("card")
 visible = load_sound("visible")
 buckyUse = load_sound("buckyUse")
 restart = load_sound("restart")
+unable = load_sound("unable")
 
 #Used for the hover box, its a dictionary
 item_info = {
@@ -129,7 +130,9 @@ while run: #NOW RUNNING!
                 for slot, item in zip(inv_slots, player.items): # Checks the slot and item using names of slot and item
                     if slot.collidepoint(event.pos) and player.usecan: #If that slot is clicked
                         if item == "bandage" and player.health == 3:
+                            unable.play()
                             msg = "Can't heal at 3HP!"
+                            reset_time = now + 1000
                         else:
                             shell = shared_gun.barrel[-1] #saves the shell info for glasses
                             player.use(item) #Use item correlating to 
@@ -145,7 +148,11 @@ while run: #NOW RUNNING!
                                 msg = "Your fate is: " + shell
                                 visible.play()
                         reset_time = now + 3000
-                        break #break the loop after 
+                        break #break the loop after
+                    elif slot.collidepoint(event.pos) and not player.usecan:
+                        unable.play()
+                        msg = "You can't use two items!"
+                        reset_time = now + 1000
 
     if not state.playerTurn and not state.isOver() and now >= bucky_time and now >= reload_time: #BUCKY TURN! # Wanna add: Bucky will move only when now time >= bucky_time and reload_time so not too fast
         if not item_done:
@@ -234,6 +241,18 @@ while run: #NOW RUNNING!
             box = tip.get_rect(topright = (pygame.mouse.get_pos()[0] - 10, pygame.mouse.get_pos()[1]+10)) #Creates the rectangle top right of mouse(mouse_x -10 , mouse_y+10)
             pygame.draw.rect(screen, (15, 56, 15), box.inflate(16, 10)) #inflate makes another box, 16px wider, 10px taller
             screen.blit(tip, box) #draw the tip ontop of the box
+
+    #TIP BOX FOR BUCKY AND SELF
+    if me_box.collidepoint(pygame.mouse.get_pos()): # Is the box able to catch the mouse on top of it (basically is something hovering over it)
+        tip = font.render ("Shoot Me?", True, "white") #loads item_info of the corresponding item
+        box = tip.get_rect(topleft = (pygame.mouse.get_pos()[0] + 10, pygame.mouse.get_pos()[1]+10)) #Creates the rectangle top right of mouse(mouse_x + 10 , mouse_y+10)
+        pygame.draw.rect(screen, (15, 56, 15), box.inflate(16, 10)) #inflate makes another box, 16px wider, 10px taller
+        screen.blit(tip, box) #draw the tip ontop of the box
+    if bucky_box.collidepoint(pygame.mouse.get_pos()): # Is the box able to catch the mouse on top of it (basically is something hovering over it)
+        tip = font.render ("Shoot Bucky?", True, "white") #loads item_info of the corresponding item
+        box = tip.get_rect(topleft = (pygame.mouse.get_pos()[0] + 10, pygame.mouse.get_pos()[1]+10)) #Creates the rectangle top right of mouse(mouse_x + 10 , mouse_y+10)
+        pygame.draw.rect(screen, (15, 56, 15), box.inflate(16, 10)) #inflate makes another box, 16px wider, 10px taller
+        screen.blit(tip, box) #draw the tip ontop of the box
 
     if now < flash_time: #What to show until now > flash_time
         white = pygame.Surface((1280, 720)) # cover whole screen with flash
