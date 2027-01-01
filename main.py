@@ -98,7 +98,7 @@ while run: #NOW RUNNING!
             item_done = False
 
         elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1
-              and state.playerTurn and not state.isOver()): #What happens if players turn and they click...
+              and state.playerTurn and not state.isOver() and now >= reload_time): #What happens if players turn and they click...
             selected = None
             if bucky_box.collidepoint(event.pos): #THE BUCKY BOX CLICKED
                 selected = dealer
