@@ -26,7 +26,7 @@ try:
     restart = load_sound("restart")
     unable = load_sound("unable")
 except (FileNotFoundError, pygame.error) as error:
-    print(f"Assets could not load! {error}")
+    print(f"Assets could not load properly! {error}")
     pygame.quit()
     raise SystemExit(1)
 
