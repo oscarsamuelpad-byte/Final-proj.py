@@ -226,7 +226,7 @@ while run: #NOW RUNNING!
 
     #The bottom section of the screen
     if now < reload_time and not state.isOver(): #Shows until now > reload_time -> normal state
-        write("Reloading... +2 New Items.. ENJOY!", 315)
+        write("Reloading... And items given too! ENJOY!", 315)
     if player.health <= 0:
         write("Bucky wins tonight!", 315)
     elif dealer.health <= 0:
