@@ -14,16 +14,21 @@ clock = pygame.time.Clock() # Important, used all over the code
 font = pygame.font.Font(None, 28) # Will add better fonts :]
 
 #Loads assets
-img = load_all()
-boom = load_sound("explosion")
-reload = load_sound("reload")
-empty = load_sound("click")
-heal = load_sound("heal")
-card = load_sound("card")
-visible = load_sound("visible")
-buckyUse = load_sound("buckyUse")
-restart = load_sound("restart")
-unable = load_sound("unable")
+try:
+    img = load_all()
+    boom = load_sound("explosion")
+    reload = load_sound("reload")
+    empty = load_sound("click")
+    heal = load_sound("heal")
+    card = load_sound("card")
+    visible = load_sound("visible")
+    buckyUse = load_sound("buckyUse")
+    restart = load_sound("restart")
+    unable = load_sound("unable")
+except (FileNotFoundError, pygame.error) as error:
+    print(f"Missing assets! {error}")
+    pygame.quit()
+    raise SystemExit(1)
 
 #Used for the hover box, its a dictionary
 item_info = {
